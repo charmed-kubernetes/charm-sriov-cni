@@ -13,8 +13,10 @@ please visit the [official Charmed Kubernetes docs](https://ubuntu.com/kubernete
 
 ## Bundled releases
 
-The default release is **v2.10.0**. The charm also bundles v2.6.3, v2.7.0,
-v2.8.1 and v2.9.0; select a bundled version with the `release` configuration.
+The `release` configuration has no schema default; when unset, the charm uses
+the bundled fallback version in `upstream/sriov-cni/version` (**v2.10.0**). The
+charm also bundles v2.6.3, v2.7.0, v2.8.1 and v2.9.0; select a bundled version
+with the `release` configuration.
 The `cni-bin-dir` and `image-registry` settings continue to control the host
 installation path and image mirror. The installer remains amd64-only and keeps
 its existing DaemonSet name when upgrading.
@@ -38,8 +40,8 @@ python3 upstream/update.py --check --version v2.7.0 v2.8.1 v2.9.0 v2.10.0
 The updater imports upstream's released Kubernetes 1.16+ DaemonSet, pins the
 image to that release, and retains the deployed DaemonSet name and amd64 node
 selector to avoid concurrent old and new installers. Other upstream settings,
-including security hardening, are retained. Update `config.yaml` and
-`upstream/sriov-cni/version` together when selecting a new default.
+including security hardening, are retained. Update
+`upstream/sriov-cni/version` to change the bundled fallback version.
 
 ## Development
 
