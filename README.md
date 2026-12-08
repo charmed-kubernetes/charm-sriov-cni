@@ -11,6 +11,22 @@ please visit the [official Charmed Kubernetes docs](https://ubuntu.com/kubernete
 
 [sriov-cni]: https://github.com/k8snetworkplumbingwg/sriov-cni
 
+## Bundled releases
+
+The charm bundles SR-IOV CNI v2.6.3, v2.7.0, v2.8.1, v2.9.0 and v2.10.0.
+Select one with the `release` configuration; when unset, the version in
+`upstream/sriov-cni/version` (v2.10.0) is deployed.
+
+To regenerate bundled releases from upstream (requires PyYAML):
+
+```bash
+python3 upstream/update.py --version v2.7.0 v2.8.1 v2.9.0 v2.10.0
+python3 upstream/update.py --check --version v2.7.0 v2.8.1 v2.9.0 v2.10.0
+```
+
+The updater keeps the existing DaemonSet name and amd64 node selector so an
+upgrade replaces the installer in place.
+
 ## Development
 
 ### Building the charm
